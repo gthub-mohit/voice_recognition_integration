@@ -1,0 +1,29 @@
+CONFIG_FREERTOS_HZ=1000
+CONFIG_AUTOSTART_ARDUINO=y
+CONFIG_COMPILER_CXX_EXCEPTIONS=y
+CONFIG_ESP32S3_SPIRAM_SUPPORT=y
+CONFIG_SPIRAM=y
+CONFIG_SPIRAM_MODE_OCT=y
+CONFIG_SPIRAM_SPEED_80M=y
+CONFIG_SPIRAM_USE_MALLOC=y
+CONFIG_ESPTOOLPY_FLASHSIZE_4MB=y
+CONFIG_MODEL_IN_FLASH=y
+CONFIG_SR_WN_WN9_HILILI_TTS=y
+CONFIG_SR_MN_CN_NONE=y
+CONFIG_SR_MN_EN_MULTINET5_SINGLE_RECOGNITION_QUANT8=y
+CONFIG_ESP32S3_DATA_CACHE_64KB=y
+CONFIG_ESP32S3_DATA_CACHE_LINE_64B=y
+# Brownout detector DISABLED. The octal-PSRAM init spike at boot plus WiFi
+# calibration dips the 3.3V rail on dev-board LDOs/USB power for a few
+# microseconds — below even the 2.44V (level 7) threshold — causing a
+# BROWNOUT_RST boot loop before any app code runs. The dips are transient
+# and the rail recovers; this is the standard dev-kit configuration.
+# If erratic behaviour appears later, revisit the power supply instead.
+# CONFIG_ESP32S3_BROWNOUT_DET is not set
+CONFIG_ESP_PHY_MAX_WIFI_TX_POWER=15
+CONFIG_ESP_PHY_MAX_TX_POWER=15
+CONFIG_MBEDTLS_PSK_MODES=y
+CONFIG_MBEDTLS_KEY_EXCHANGE_PSK=y
+
+CONFIG_ESP32S3_DEFAULT_CPU_FREQ_80=y
+CONFIG_ESP32S3_DEFAULT_CPU_FREQ_MHZ=80
